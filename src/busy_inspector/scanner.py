@@ -61,11 +61,7 @@ def parse_fuser_output(
         access_index = None
 
         for index, token in enumerate(tokens):
-            if (
-                len(token) == 5
-                and all(char == "." or char.isalpha() for char in token)
-                and any(char.isalpha() for char in token)
-            ):
+            if re.fullmatch(r"[.cefFrm]{5}", token):
                 access_index = index
                 break
 

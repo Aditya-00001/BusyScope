@@ -55,3 +55,19 @@ def test_parse_pid_and_access_on_separate_lines():
     result = parse_fuser_output(stderr, stdout)
 
     assert result == {30067: {"f"}}
+
+
+
+def test_parser_ignores_kernel_mount_row():
+    stdout = "12345"
+
+    stderr = """
+                     USER        PID ACCESS COMMAND
+    /tmp:
+                     root     kernel mount /tmp
+                     aditya   f.... python3
+    """
+
+    result = parse_fuser_output(stderr, stdout)
+
+    assert result == {12345: {"f"}}
