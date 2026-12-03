@@ -12,6 +12,25 @@ class ProcessInfo:
     username: str
     memory_rss_kb: int
     command: str
+    start_time_ticks: int
+    
+    
+def get_process_start_time(pid: int) -> int:
+    """Read process start time (field 22) from /proc/PID/stat."""
+
+    stat = Path(f"/proc/{pid}/stat").read_text()
+
+    # comm (process name) may contain spaces and parentheses.
+    closing_paren = stat.rfind(")")
+
+    if closing_paren == -1:
+        raise ValueError("Invalid /proc stat format")
+
+    fields = stat[closing_paren + 1:].split()
+
+    # Remaining fields start at field 3 (state).
+    # Field 22 (starttime) is therefore index 19.
+    return int(fields[19])
 
 
 def get_process_info(pid: int) -> ProcessInfo | None:
@@ -52,6 +71,8 @@ def get_process_info(pid: int) -> ProcessInfo | None:
 
         if not command:
             command = name
+        
+        start_time_ticks = get_process_start_time(pid)
 
         return ProcessInfo(
             pid=pid,
@@ -59,6 +80,7 @@ def get_process_info(pid: int) -> ProcessInfo | None:
             username=username,
             memory_rss_kb=memory_rss_kb,
             command=command,
+            start_time_ticks=start_time_ticks,
         )
 
     except (FileNotFoundError, ProcessLookupError, PermissionError,
