@@ -14,6 +14,9 @@
   <a href="https://github.com/Aditya-00001/nautilus-busy-inspector">
     <img src="https://img.shields.io/github/stars/Aditya-00001/nautilus-busy-inspector" alt="GitHub Stars">
   </a>
+  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/actions/workflows/ci.yml">
+  <img src="https://github.com/Aditya-00001/nautilus-busy-inspector/actions/workflows/ci.yml/badge.svg" alt="CI">
+</a>
 </p>
 
 Nautilus Busy Inspector is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.

@@ -1,0 +1,70 @@
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python tests
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Compile Python source
+        run: |
+          python -m compileall -q src nautilus_extension
+
+      - name: Run tests
+        run: |
+          PYTHONPATH=src python -m pytest -v
+
+  package:
+    name: Debian package build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            debhelper \
+            devscripts \
+            python3 \
+            python3-gi \
+            gir1.2-gtk-4.0 \
+            psmisc
+
+      - name: Build Debian package
+        run: |
+          debuild -us -uc -b
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nautilus-busy-inspector-deb
+          path: ../nautilus-busy-inspector_*_all.deb
+          if-no-files-found: error
