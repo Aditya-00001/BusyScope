@@ -2,3 +2,6 @@ src/busy_inspector usr/lib/busy-inspector
 scripts/busy-inspector usr/bin
 nautilus_extension/busy_inspector_extension.py usr/share/nautilus-python/extensions
 debian/busy-inspector.1 usr/share/man/man1
+data/io.github.busyinspector.App.desktop usr/share/applications
+icons/hicolor/scalable/apps/io.github.busyinspector.App.svg usr/share/icons/hicolor/scalable/apps
+icons/hicolor/symbolic/apps/io.github.busyinspector.App-symbolic.svg usr/share/icons/hicolor/symbolic/apps

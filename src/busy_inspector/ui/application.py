@@ -21,10 +21,9 @@ class BusyInspectorApplication(Gtk.Application):
     def do_command_line(self, command_line):
         arguments = command_line.get_arguments()
 
-        # The last argument is the supplied path, whether or not
-        # get_arguments() includes the executable name.
-        if arguments:
-            self.initial_path = arguments[-1]
+        # get_arguments() includes the executable name at index 0.
+        if len(arguments) > 1:
+            self.initial_path = arguments[1]
 
         self.activate()
         return 0

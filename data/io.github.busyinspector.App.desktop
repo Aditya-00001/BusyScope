@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Busy Inspector
+GenericName=File and Process Inspector
+Comment=Find processes using your files and filesystems
+Exec=busy-inspector %f
+TryExec=busy-inspector
+Icon=io.github.busyinspector.App
+Terminal=false
+Categories=System;
+Keywords=process;file;filesystem;fuser;inspect;busy;
+StartupNotify=true
