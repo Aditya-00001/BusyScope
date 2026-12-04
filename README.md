@@ -248,9 +248,19 @@ See [LICENSE](LICENSE) for the complete license text.
 
 ## Contributing
 
-Contributions, bug reports, and feature suggestions are welcome.
+Contributions, bug reports, and feature suggestions are welcome!
 
-Please open an issue before starting substantial changes so that proposed work can be discussed.
+Before contributing, please read:
+
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Project Roadmap](ROADMAP.md)
+
+You can report bugs or suggest improvements through [GitHub Issues](https://github.com/Aditya-00001/nautilus-busy-inspector/issues).
+
+For code contributions, fork the repository, create a feature branch, run the tests, and submit a pull request.
+
+All contributions are distributed under the project's GPL-3.0-or-later license.
 
 ---
 

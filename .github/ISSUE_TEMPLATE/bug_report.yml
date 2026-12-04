@@ -1,0 +1,64 @@
+
+name: Bug report
+description: Report a problem with Nautilus Busy Inspector.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide enough information to reproduce the problem.
+
+  - type: input
+    id: ubuntu
+    attributes:
+      label: Ubuntu/Linux version
+      placeholder: Ubuntu 26.04
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: Python 3.14
+    validations:
+      required: true
+
+  - type: input
+    id: nautilus
+    attributes:
+      label: Nautilus version
+      placeholder: Nautilus 50.2.2
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Nautilus.
+        2. Right-click a file.
+        3. Select Busy Inspector.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Remove passwords and private information before sharing.
