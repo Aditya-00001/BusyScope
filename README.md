@@ -1,10 +1,36 @@
 # Nautilus Busy Inspector
 
-**Find out what's keeping your files and filesystems busy.**
+<p align="center">
+  <strong>Find out what's keeping your files and filesystems busy.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Aditya-00001/nautilus-busy-inspector?label=latest%20release" alt="Latest Release">
+  </a>
+  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="GPL-3.0 License">
+  </a>
+  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector">
+    <img src="https://img.shields.io/github/stars/Aditya-00001/nautilus-busy-inspector" alt="GitHub Stars">
+  </a>
+</p>
 
 Nautilus Busy Inspector is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.
 
-It integrates with the GNOME Files (Nautilus) context menu, allowing you to inspect a selected file or its containing filesystem without manually searching for process IDs.
+It integrates with GNOME Files (Nautilus), allowing you to inspect a selected file or its containing filesystem directly from the right-click context menu.
+
+## Download
+
+**Latest stable release: [v0.1.1](https://github.com/Aditya-00001/nautilus-busy-inspector/releases/tag/v0.1.1)**
+
+[**Download the Ubuntu Debian package (.deb)**](https://github.com/Aditya-00001/nautilus-busy-inspector/releases/download/v0.1.1/nautilus-busy-inspector_0.1.1-1_all.deb)
+
+Install:
+
+```bash
+sudo apt install ./nautilus-busy-inspector_0.1.1-1_all.deb
+```
 
 ## Features
 
@@ -19,21 +45,21 @@ It integrates with the GNOME Files (Nautilus) context menu, allowing you to insp
 
 ## Screenshots
 
-<!-- Add application screenshots here -->
+### Main application
+
+![Nautilus Busy Inspector main window](docs/screenshots/main-window.png)
 
 ## Installation
 
 ### Debian package
 
-Download the latest `.deb` release from the project's GitHub Releases page.
+Download the latest `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/nautilus-busy-inspector/releases).
 
 Install it using:
 
 ```bash
-sudo apt install ./nautilus-busy-inspector_VERSION_all.deb
+sudo apt install ./nautilus-busy-inspector_0.1.1-1_all.deb
 ```
-
-Replace the filename with the downloaded package's actual name.
 
 ### Dependencies
 
@@ -99,6 +125,8 @@ Busy Inspector distinguishes between identifying a process and terminating it.
 
 ```text
 nautilus-busy-inspector/
+├── .github/
+│   └── workflows/
 ├── data/
 │   └── io.github.busyinspector.App.desktop
 ├── debian/
@@ -106,8 +134,12 @@ nautilus-busy-inspector/
 │   ├── changelog
 │   ├── control
 │   ├── copyright
+│   ├── docs
 │   ├── install
 │   └── rules
+├── docs/
+│   └── screenshots/
+│       └── main-window.png
 ├── icons/
 │   └── hicolor/
 │       ├── scalable/apps/
