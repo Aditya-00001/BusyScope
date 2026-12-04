@@ -1,0 +1,32 @@
+
+.TH BUSY-INSPECTOR 1 "December 2026" "Busy Inspector 0.1.0" "User Commands"
+.SH NAME
+busy-inspector \- identify processes keeping files or filesystems busy
+.SH SYNOPSIS
+.B busy-inspector
+.RI [ path ]
+.SH DESCRIPTION
+.B busy-inspector
+opens a GTK4 application that identifies processes holding files or mounted filesystems busy.
+.PP
+When a path is supplied, the application automatically scans that path.
+.SH ARGUMENTS
+.TP
+.I path
+Optional local file or directory to inspect.
+.SH FEATURES
+.IP \(bu 2
+Identify processes using files and mounted filesystems.
+.IP \(bu 2
+Display process information and access types.
+.IP \(bu 2
+Request graceful process termination.
+.IP \(bu 2
+Forcefully terminate a process after confirmation.
+.SH SEE ALSO
+.BR fuser (1),
+.BR kill (1)
+.SH AUTHOR
+Aditya-00001
+.SH LICENSE
+GPL-3.0-or-later.

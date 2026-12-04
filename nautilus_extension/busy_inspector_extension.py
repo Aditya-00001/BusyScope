@@ -1,5 +1,7 @@
-from pathlib import Path
+
+import shutil
 import subprocess
+from pathlib import Path
 
 import gi
 
@@ -7,8 +9,21 @@ gi.require_version("Nautilus", "4.1")
 from gi.repository import GObject, Nautilus
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-LAUNCHER = PROJECT_ROOT / "scripts" / "busy-inspector"
+def find_launcher():
+    # Installed application.
+    installed_launcher = shutil.which("busy-inspector")
+
+    if installed_launcher:
+        return installed_launcher
+
+    # Development application.
+    project_root = Path(__file__).resolve().parents[1]
+    development_launcher = project_root / "scripts" / "busy-inspector"
+
+    if development_launcher.is_file():
+        return str(development_launcher)
+
+    return None
 
 
 class BusyInspectorExtension(
@@ -27,23 +42,21 @@ class BusyInspectorExtension(
         return location.get_path()
 
     def _launch_inspector(self, _menu_item, path):
-        with open("/tmp/busy-inspector-nautilus.log", "a") as log:
-            log.write(f"LAUNCH PATH: {path!r}\n")
+        launcher = find_launcher()
 
-        if not path or not LAUNCHER.is_file():
+        if not path or launcher is None:
             return
 
         try:
             subprocess.Popen(
-                [str(LAUNCHER), path],
+                [launcher, path],
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
             )
-        except OSError as exc:
-            with open("/tmp/busy-inspector-nautilus.log", "a") as log:
-                log.write(f"ERROR: {exc}\n")
+        except OSError:
+            return
 
     def _create_menu_item(self, name, label, path):
         item = Nautilus.MenuItem(

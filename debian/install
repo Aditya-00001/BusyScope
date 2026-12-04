@@ -1,0 +1,4 @@
+src/busy_inspector usr/lib/busy-inspector
+scripts/busy-inspector usr/bin
+nautilus_extension/busy_inspector_extension.py usr/share/nautilus-python/extensions
+debian/busy-inspector.1 usr/share/man/man1

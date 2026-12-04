@@ -1,0 +1,8 @@
+nautilus-busy-inspector (0.1.0-1) resolute; urgency=medium
+
+  * Initial Debian package release.
+  * Add GTK4 desktop application.
+  * Add Nautilus context-menu integration.
+  * Add Linux process detection and safe termination.
+
+ -- Aditya-00001 <adityanjena1@gmail.com>  Fri, 04 Dec 2026 21:00:00 +0530

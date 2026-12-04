@@ -1,7 +1,14 @@
 #!/bin/sh
 
-PROJECT_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+# Prefer the system installation.
+if [ -d "/usr/lib/busy-inspector" ]; then
+    APP_DIR="/usr/lib/busy-inspector"
+else
+    # Development installation.
+    PROJECT_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+    APP_DIR="$PROJECT_ROOT/src"
+fi
 
-export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
 
 exec /usr/bin/python3 -m busy_inspector.ui.application "$@"
