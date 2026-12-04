@@ -10,6 +10,10 @@ from gi.repository import Gtk, GLib
 from busy_inspector.scanner import scan_path
 from busy_inspector.mount_detector import scan_mount
 from busy_inspector.ui.process_table import ProcessTable
+from busy_inspector.process_controller import (
+    terminate_process,
+    ProcessControllerError,
+)
 
 
 class MainWindow(Gtk.ApplicationWindow):
@@ -126,6 +130,37 @@ class MainWindow(Gtk.ApplicationWindow):
         self.details_label.add_css_class("dim-label")
 
         details_box.append(self.details_label)
+        
+        # Process action buttons
+        actions_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=10,
+        )
+
+        self.terminate_button = Gtk.Button(
+            label="Terminate"
+        )
+        self.terminate_button.set_sensitive(False)
+        self.terminate_button.connect(
+            "clicked",
+            self.on_terminate_clicked,
+        )
+
+        self.force_kill_button = Gtk.Button(
+            label="Force Kill"
+        )
+        self.force_kill_button.add_css_class("destructive-action")
+        self.force_kill_button.set_sensitive(False)
+        self.force_kill_button.connect(
+            "clicked",
+            self.on_force_kill_clicked,
+        )
+
+        actions_box.append(self.terminate_button)
+        actions_box.append(self.force_kill_button)
+
+        details_box.append(actions_box)
+        
         self.details_frame.set_child(details_box)
 
         root.append(self.details_frame)
@@ -160,6 +195,8 @@ class MainWindow(Gtk.ApplicationWindow):
             return
 
         self._scan_running = True
+        self.terminate_button.set_sensitive(False)
+        self.force_kill_button.set_sensitive(False)
         self.scan_button.set_sensitive(False)
         self.path_entry.set_sensitive(False)
         self.filesystem_check.set_sensitive(False)
@@ -221,6 +258,9 @@ class MainWindow(Gtk.ApplicationWindow):
         )
         self.details_label.add_css_class("dim-label")
 
+        self.terminate_button.set_sensitive(False)
+        self.force_kill_button.set_sensitive(False)
+
         if error:
             self.process_table.show_empty(
                 "The scan could not be completed."
@@ -248,6 +288,8 @@ class MainWindow(Gtk.ApplicationWindow):
             self.details_label.set_text(
                 "Select a process above to inspect its details."
             )
+            self.terminate_button.set_sensitive(False)
+            self.force_kill_button.set_sensitive(False)
             return
 
         info = process.info
@@ -267,3 +309,115 @@ class MainWindow(Gtk.ApplicationWindow):
 
         self.details_label.set_text(details)
         self.details_label.remove_css_class("dim-label")
+
+        self.terminate_button.set_sensitive(True)
+        self.force_kill_button.set_sensitive(True)
+        
+    def on_terminate_clicked(self, _button):
+        process = self.process_table.get_selected_process()
+
+        if process is None:
+            return
+
+        self.confirm_termination(process, force=False)
+
+
+    def on_force_kill_clicked(self, _button):
+        process = self.process_table.get_selected_process()
+
+        if process is None:
+            return
+
+        self.confirm_termination(process, force=True)
+
+
+    def confirm_termination(self, process, force):
+        info = process.info
+
+        if force:
+            title = "Force terminate process?"
+            action = "Force Kill"
+            warning = (
+                "SIGKILL immediately stops the process. "
+                "It cannot clean up or save unsaved work."
+            )
+        else:
+            title = "Terminate process?"
+            action = "Terminate"
+            warning = (
+                "SIGTERM requests the process to shut down gracefully. "
+                "The process may choose not to exit."
+            )
+
+        dialog = Gtk.MessageDialog(
+            transient_for=self,
+            modal=True,
+            message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.NONE,
+            text=title,
+        )
+
+        dialog.set_property(
+            "secondary-text",
+            f"Process: {info.name}\n"
+            f"PID: {info.pid}\n"
+            f"User: {info.username}\n\n"
+            f"{warning}\n\n"
+            "Make sure this process is safe to stop."
+        )
+
+        dialog.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        dialog.add_button(action, Gtk.ResponseType.ACCEPT)
+
+        dialog.connect(
+            "response",
+            self.on_termination_confirmed,
+            process,
+            force,
+        )
+
+        dialog.present()
+
+
+    def on_termination_confirmed(
+        self,
+        dialog,
+        response_id,
+        process,
+        force,
+    ):
+        dialog.destroy()
+
+        if response_id != Gtk.ResponseType.ACCEPT:
+            return
+
+        info = process.info
+
+        try:
+            terminate_process(
+                pid=info.pid,
+                expected_start_time_ticks=info.start_time_ticks,
+                force=force,
+            )
+
+            action = "Force kill signal sent" if force else "Termination signal sent"
+
+            self.status_label.set_text(
+                f"{action} to {info.name} (PID {info.pid}). Refreshing..."
+            )
+
+            self.terminate_button.set_sensitive(False)
+            self.force_kill_button.set_sensitive(False)
+
+            # Allow the process time to exit before rescanning.
+            GLib.timeout_add(700, self.refresh_after_termination)
+
+        except ProcessControllerError as exc:
+            self.status_label.set_text(
+                f"Could not terminate PID {info.pid}: {exc}"
+            )
+
+
+    def refresh_after_termination(self):
+        self.on_scan_clicked()
+        return GLib.SOURCE_REMOVE
