@@ -1,0 +1,222 @@
+# Nautilus Busy Inspector
+
+**Find out what's keeping your files and filesystems busy.**
+
+Nautilus Busy Inspector is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.
+
+It integrates with the GNOME Files (Nautilus) context menu, allowing you to inspect a selected file or its containing filesystem without manually searching for process IDs.
+
+## Features
+
+- **File inspection:** Identify processes currently accessing a selected file.
+- **Filesystem inspection:** Find processes using a mounted filesystem.
+- **Nautilus integration:** Inspect files and filesystems directly from right-click menus.
+- **Process information:** View PID, process name, user, memory usage, access type, start time and command.
+- **Safe termination:** Request graceful process termination.
+- **Force termination:** Forcefully terminate a process after confirmation.
+- **PID reuse protection:** Use Linux pidfds and process identity checks to reduce the risk of signaling the wrong process.
+- **GTK4 interface:** Native desktop application built with GTK4 and PyGObject.
+
+## Screenshots
+
+<!-- Add application screenshots here -->
+
+## Installation
+
+### Debian package
+
+Download the latest `.deb` release from the project's GitHub Releases page.
+
+Install it using:
+
+```bash
+sudo apt install ./nautilus-busy-inspector_VERSION_all.deb
+```
+
+Replace the filename with the downloaded package's actual name.
+
+### Dependencies
+
+The Debian package declares these runtime dependencies:
+
+- Python 3
+- PyGObject (`python3-gi`)
+- GTK4 introspection bindings (`gir1.2-gtk-4.0`)
+- `psmisc` (provides `fuser`)
+
+Nautilus and `python3-nautilus` are recommended for file-manager integration.
+
+## Usage
+
+### Launch the application
+
+```bash
+busy-inspector
+```
+
+### Inspect a file
+
+```bash
+busy-inspector /path/to/file
+```
+
+The application automatically scans the supplied path.
+
+### Nautilus context menu
+
+Right-click a file and select:
+
+**Inspect selected file with Busy Inspector**
+
+To inspect the containing filesystem, right-click an empty area in a directory and select:
+
+**Inspect containing filesystem with Busy Inspector**
+
+## Process management and safety
+
+Busy Inspector distinguishes between identifying a process and terminating it.
+
+- Graceful termination requests that a process exit normally.
+- Force termination is available after confirmation when graceful termination is insufficient.
+- Process identity checks help protect against PID reuse.
+
+**Important:** Terminating processes can cause data loss, interrupt applications, or affect system services. Inspect the process details carefully before terminating it. Avoid terminating unfamiliar system processes.
+
+## Technology stack
+
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| Desktop interface | GTK4 |
+| Python GUI bindings | PyGObject |
+| File manager integration | Nautilus Python extension |
+| Process detection | `fuser` from psmisc |
+| Process information | Linux `/proc` filesystem |
+| Safe process signaling | Linux pidfds |
+| Packaging | Debian packaging tools |
+
+## Project structure
+
+```text
+nautilus-busy-inspector/
+├── data/
+│   └── io.github.busyinspector.App.desktop
+├── debian/
+│   ├── busy-inspector.1
+│   ├── changelog
+│   ├── control
+│   ├── copyright
+│   ├── install
+│   └── rules
+├── icons/
+│   └── hicolor/
+│       ├── scalable/apps/
+│       └── symbolic/apps/
+├── nautilus_extension/
+│   └── busy_inspector_extension.py
+├── scripts/
+│   └── busy-inspector
+├── src/
+│   └── busy_inspector/
+│       ├── mount_detector.py
+│       ├── process_controller.py
+│       ├── process_info.py
+│       ├── scanner.py
+│       └── ui/
+├── tests/
+├── LICENSE
+└── README.md
+```
+
+## Development setup
+
+### Requirements
+
+- Ubuntu or another Linux distribution
+- Python 3
+- GTK4 development/runtime bindings
+- PyGObject
+- `psmisc`
+- Nautilus Python bindings (for testing Nautilus integration)
+
+### Set up a development environment
+
+```bash
+git clone https://github.com/Aditya-00001/nautilus-busy-inspector.git
+cd nautilus-busy-inspector
+
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+
+pip install pytest
+```
+
+The system-site-packages option allows the virtual environment to access Ubuntu's installed PyGObject bindings.
+
+### Run the application
+
+```bash
+PYTHONPATH=src python -m busy_inspector.ui.application
+```
+
+Inspect a file:
+
+```bash
+PYTHONPATH=src python -m busy_inspector.ui.application /path/to/file
+```
+
+### Run tests
+
+```bash
+PYTHONPATH=src pytest -v
+```
+
+## Debian package development
+
+The project uses Debian packaging files under `debian/`.
+
+Build a binary package with:
+
+```bash
+debuild -us -uc -b
+```
+
+The resulting `.deb` package can be installed with `apt`.
+
+## Uninstallation
+
+Remove the application and its packaged Nautilus integration:
+
+```bash
+sudo apt remove nautilus-busy-inspector
+```
+
+To remove the package configuration as well:
+
+```bash
+sudo apt purge nautilus-busy-inspector
+```
+
+Optionally remove unused dependencies:
+
+```bash
+sudo apt autoremove
+```
+
+Removing the package also removes its system-installed Nautilus extension and context-menu entries.
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**.
+
+See [LICENSE](LICENSE) for the complete license text.
+
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome.
+
+Please open an issue before starting substantial changes so that proposed work can be discussed.
+
+---
+
+**Nautilus Busy Inspector** — understand what's keeping your files busy.
