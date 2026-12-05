@@ -1,7 +1,7 @@
 # BusyScope
 
 <p align="center">
-  <strong>Find out what's keeping your files and filesystems busy.</strong>
+  <strong>See what's keeping your files busy.</strong>
 </p>
 
 <p align="center">
@@ -15,25 +15,47 @@
     <img src="https://img.shields.io/github/stars/Aditya-00001/BusyScope" alt="GitHub Stars">
   </a>
   <a href="https://github.com/Aditya-00001/BusyScope/actions/workflows/ci.yml">
-  <img src="https://github.com/Aditya-00001/BusyScope/actions/workflows/ci.yml/badge.svg" alt="CI">
-</a>
+    <img src="https://github.com/Aditya-00001/BusyScope/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
 </p>
 
-BusyScope is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.
+BusyScope is a lightweight GTK4 desktop utility for Ubuntu and Linux that helps identify processes holding files and mounted filesystems busy.
 
-It integrates with GNOME Files (Nautilus), allowing you to inspect a selected file or its containing filesystem directly from the right-click context menu.
+Integrated with GNOME Files (Nautilus), BusyScope lets you inspect a selected file or its containing filesystem directly from the file manager's right-click context menu.
 
-## Download
+## Download and installation
 
-**BusyScope v0.2.0** is the first release planned under the new project name. It is currently under development.
+**Latest release: BusyScope 0.2.0**
 
-The previous project release, Nautilus Busy Inspector v0.1.1, is available
-as a historical release:
+The recommended installation method on Ubuntu 26.04 (Resolute) is through the official BusyScope PPA.
 
-[View the v0.1.1 release](https://github.com/Aditya-00001/BusyScope/releases/tag/v0.1.1)
+### Install using the PPA
 
-That release used the Debian package name
-`nautilus-busy-inspector`.
+```bash
+sudo add-apt-repository ppa:adityan-01/busyscope
+sudo apt update
+sudo apt install busyscope
+```
+
+Launch BusyScope:
+
+```bash
+busyscope
+```
+
+PPA: https://launchpad.net/~adityan-01/+archive/ubuntu/busyscope
+
+### Install from a Debian package
+
+Alternatively, download the appropriate `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/BusyScope/releases).
+
+Install it with:
+
+```bash
+sudo apt install ./busyscope_*.deb
+```
+
+The package manager resolves the declared runtime dependencies automatically.
 
 ## Features
 
@@ -52,29 +74,6 @@ That release used the Debian package name
 
 ![BusyScope main window](docs/screenshots/main-window.png)
 
-## Installation
-
-### Debian package
-
-Download the latest `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/BusyScope/releases).
-
-Install it using:
-
-```bash
-sudo apt install ./BusyScope_0.1.1-1_all.deb
-```
-
-### Dependencies
-
-The Debian package declares these runtime dependencies:
-
-- Python 3
-- PyGObject (`python3-gi`)
-- GTK4 introspection bindings (`gir1.2-gtk-4.0`)
-- `psmisc` (provides `fuser`)
-
-Nautilus and `python3-nautilus` are recommended for file-manager integration.
-
 ## Usage
 
 ### Launch the application
@@ -83,23 +82,29 @@ Nautilus and `python3-nautilus` are recommended for file-manager integration.
 busyscope
 ```
 
-### Inspect a file
+### Inspect a file or directory
 
 ```bash
 busyscope /path/to/file
 ```
 
-The application automatically scans the supplied path.
+The application scans the supplied path and displays processes associated with it.
 
-### Nautilus context menu
+### Inspect using Nautilus
 
-Right-click a file and select:
+BusyScope integrates with GNOME Files through Nautilus Python extensions.
 
-**Inspect selected file with BusyScope**
+**Inspect a selected file**
 
-To inspect the containing filesystem, right-click an empty area in a directory and select:
+1. Open GNOME Files.
+2. Right-click a file.
+3. Select **Inspect selected file with BusyScope**.
 
-**Inspect containing filesystem with BusyScope**
+**Inspect the containing filesystem**
+
+1. Open a directory.
+2. Right-click an empty area in the directory.
+3. Select **Inspect containing filesystem with BusyScope**.
 
 ## Process management and safety
 
@@ -109,7 +114,21 @@ BusyScope distinguishes between identifying a process and terminating it.
 - Force termination is available after confirmation when graceful termination is insufficient.
 - Process identity checks help protect against PID reuse.
 
-**Important:** Terminating processes can cause data loss, interrupt applications, or affect system services. Inspect the process details carefully before terminating it. Avoid terminating unfamiliar system processes.
+**Important:** Terminating processes can cause data loss, interrupt applications, or affect system services. Carefully inspect process details before terminating anything. Avoid terminating unfamiliar system processes.
+
+## Dependencies
+
+The Debian package declares these runtime dependencies:
+
+- Python 3
+- PyGObject (`python3-gi`)
+- GTK4 introspection bindings (`gir1.2-gtk-4.0`)
+- `psmisc` (provides `fuser`)
+
+The following packages are recommended for Nautilus integration:
+
+- `nautilus`
+- `python3-nautilus`
 
 ## Technology stack
 
@@ -142,11 +161,8 @@ BusyScope/
 │   └── rules
 ├── docs/
 │   └── screenshots/
-│       └── main-window.png
 ├── icons/
 │   └── hicolor/
-│       ├── scalable/apps/
-│       └── symbolic/apps/
 ├── nautilus_extension/
 │   └── busyscope_extension.py
 ├── scripts/
@@ -159,6 +175,7 @@ BusyScope/
 │       ├── scanner.py
 │       └── ui/
 ├── tests/
+├── pytest.ini
 ├── LICENSE
 └── README.md
 ```
@@ -169,26 +186,30 @@ BusyScope/
 
 - Ubuntu or another Linux distribution
 - Python 3
-- GTK4 development/runtime bindings
+- GTK4 runtime and introspection bindings
 - PyGObject
 - `psmisc`
 - Nautilus Python bindings (for testing Nautilus integration)
 
-### Set up a development environment
+### Clone the repository
 
 ```bash
 git clone https://github.com/Aditya-00001/BusyScope.git
 cd BusyScope
+```
 
+### Set up a development environment
+
+```bash
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 
 pip install pytest
 ```
 
-The system-site-packages option allows the virtual environment to access Ubuntu's installed PyGObject bindings.
+The `--system-site-packages` option allows the virtual environment to access Ubuntu's installed PyGObject bindings.
 
-### Run the application
+### Run the application from source
 
 ```bash
 PYTHONPATH=src python -m busyscope.ui.application
@@ -202,8 +223,56 @@ PYTHONPATH=src python -m busyscope.ui.application /path/to/file
 
 ### Run tests
 
+The repository includes a `pytest.ini` configuration, so the following command works directly from the project root:
+
 ```bash
-PYTHONPATH=src pytest -v
+python -m pytest -v
+```
+
+## Nautilus troubleshooting
+
+### Context menu entries are not visible
+
+First, verify that the Nautilus Python integration is installed:
+
+```bash
+dpkg -l | grep python3-nautilus
+```
+
+Verify that the BusyScope extension exists:
+
+```bash
+ls -l /usr/share/nautilus-python/extensions/busyscope_extension.py
+```
+
+Restart Nautilus so it reloads its extensions:
+
+```bash
+nautilus -q
+nautilus
+```
+
+### Running Nautilus from a Python virtual environment
+
+When launching Nautilus from a terminal with an active Python virtual environment, the virtual environment's `bin` directory can interfere with Nautilus's embedded Python initialization.
+
+Try launching Nautilus with a clean system PATH:
+
+```bash
+nautilus -q
+
+env PATH=/usr/bin:/bin nautilus
+```
+
+This ensures that Nautilus uses the system environment when loading its Python extensions.
+
+### Extension changes are not reflected
+
+Nautilus loads Python extensions into its running process. After installing, removing, or modifying an extension, restart Nautilus:
+
+```bash
+nautilus -q
+nautilus
 ```
 
 ## Debian package development
@@ -216,20 +285,18 @@ Build a binary package with:
 debuild -us -uc -b
 ```
 
-The resulting `.deb` package can be installed with `apt`.
+The resulting `.deb` package can be installed using:
+
+```bash
+sudo apt install ./busyscope_*.deb
+```
 
 ## Uninstallation
 
-Remove the application and its packaged Nautilus integration:
+Remove BusyScope:
 
 ```bash
-sudo apt remove busyscope nautilus-busy-inspector
-```
-
-To remove the package configuration as well:
-
-```bash
-sudo apt purge busyscope nautilus-busy-inspector
+sudo apt purge busyscope
 ```
 
 Optionally remove unused dependencies:
@@ -238,13 +305,13 @@ Optionally remove unused dependencies:
 sudo apt autoremove
 ```
 
-Removing the package also removes its system-installed Nautilus extension and context-menu entries.
+Removing the package also removes its system-installed Nautilus extension and application integration files.
 
-## License
+If Nautilus is still running, restart it to unload the extension:
 
-This project is licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**.
-
-See [LICENSE](LICENSE) for the complete license text.
+```bash
+nautilus -q
+```
 
 ## Contributing
 
@@ -256,12 +323,21 @@ Before contributing, please read:
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Project Roadmap](ROADMAP.md)
 
-You can report bugs or suggest improvements through [GitHub Issues](https://github.com/Aditya-00001/BusyScope/issues).
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/Aditya-00001/BusyScope/issues).
 
 For code contributions, fork the repository, create a feature branch, run the tests, and submit a pull request.
 
 All contributions are distributed under the project's GPL-3.0-or-later license.
 
+## License
+
+BusyScope is licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**.
+
+See [LICENSE](LICENSE) for the complete license text.
+
 ---
 
-**BusyScope** — understand what's keeping your files busy.
+<p align="center">
+  <strong>BusyScope</strong><br>
+  Understand what's keeping your files busy.
+</p>
