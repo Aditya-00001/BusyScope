@@ -5,6 +5,13 @@
 </p>
 
 <p align="center">
+  <a href="docs/nautilus-troubleshooting.md">Troubleshooting</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/Aditya-00001/BusyScope/releases/latest">
     <img src="https://img.shields.io/github/v/release/Aditya-00001/BusyScope?label=latest%20release" alt="Latest Release">
   </a>
@@ -47,15 +54,22 @@ PPA: https://launchpad.net/~adityan-01/+archive/ubuntu/busyscope
 
 ### Install from a Debian package
 
-Alternatively, download the appropriate `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/BusyScope/releases).
+Download the main BusyScope package from the [GitHub Releases page](https://github.com/Aditya-00001/BusyScope/releases).
 
-Install it with:
+Install it using:
 
 ```bash
-sudo apt install ./busyscope_*.deb
+sudo apt install ./busyscope_0.2.0-1_all.deb
 ```
 
 The package manager resolves the declared runtime dependencies automatically.
+
+Existing users upgrading from Nautilus Busy Inspector can also download the transitional package from the release assets and install both packages together:
+
+```bash
+sudo apt install ./busyscope_0.2.0-1_all.deb \
+    ./nautilus-busy-inspector_0.2.0-1_all.deb
+```
 
 ## Features
 
@@ -281,16 +295,25 @@ nautilus
 
 The project uses Debian packaging files under `debian/`.
 
+Install the packaging tools:
+
+```bash
+sudo apt update
+sudo apt install devscripts debhelper
+```
+
 Build a binary package with:
 
 ```bash
 debuild -us -uc -b
 ```
 
-The resulting `.deb` package can be installed using:
+The generated Debian packages are placed in the parent directory.
+
+Install the main application package using its generated filename:
 
 ```bash
-sudo apt install ./busyscope_*.deb
+sudo apt install ../busyscope_*_all.deb
 ```
 
 ## Uninstallation
