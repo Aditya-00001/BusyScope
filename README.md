@@ -84,9 +84,17 @@ sudo apt install ./busyscope_0.2.0-1_all.deb \
 
 ## Screenshots
 
-### Main application
+### BusyScope main window
 
-![BusyScope main window](docs/screenshots/main-window.png)
+![BusyScope showing detected processes and process details](docs/screenshots/main-window.png)
+
+### Nautilus selected-file integration
+
+![BusyScope selected-file context menu in Nautilus](docs/screenshots/nautilus-file-context-menu.png)
+
+### Nautilus filesystem integration
+
+![BusyScope filesystem context menu in Nautilus](docs/screenshots/nautilus-filesystem-context-menu.png)
 
 ## Usage
 
