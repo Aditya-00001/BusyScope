@@ -2,7 +2,6 @@ from pathlib import Path
 from threading import Thread
 
 import gi
-from sympy import root
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib

@@ -1,3 +1,9 @@
+busyscope (0.2.0-2~ppa1) resolute; urgency=medium
+
+  * Prepare BusyScope PPA source release.
+
+ -- Aditya Narayan Jena <adityanjena1@gmail.com>  Sat, 05 Dec 2026 17:04:05 +0530
+
 busyscope (0.2.0-1) resolute; urgency=medium
 
   * Rename Nautilus Busy Inspector to BusyScope.
