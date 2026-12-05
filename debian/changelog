@@ -1,8 +1,8 @@
-nautilus-busy-inspector (0.1.1-1) resolute; urgency=medium
+busyscope (0.2.0-1) resolute; urgency=medium
 
-  * Add Ubuntu desktop application launcher.
-  * Add scalable and symbolic application icons.
-  * Improve command-line argument handling.
-  * Add project documentation and usage instructions.
+  * Rename Nautilus Busy Inspector to BusyScope.
+  * Introduce the busyscope application package.
+  * Provide a transitional nautilus-busy-inspector package.
+  * Update application identifiers, desktop integration and icons.
 
- -- Aditya-00001 <adityanjena1@gmail.com>  Fri, 04 Dec 2026 23:00:00 +0530
+ -- Aditya-00001 <adityanjena1@gmail.com>  Fri, 04 Dec 2026 23:55:00 +0530

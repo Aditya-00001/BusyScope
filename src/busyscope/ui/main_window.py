@@ -7,10 +7,10 @@ from sympy import root
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib
 
-from busy_inspector.scanner import scan_path
-from busy_inspector.mount_detector import scan_mount
-from busy_inspector.ui.process_table import ProcessTable
-from busy_inspector.process_controller import (
+from busyscope.scanner import scan_path
+from busyscope.mount_detector import scan_mount
+from busyscope.ui.process_table import ProcessTable
+from busyscope.process_controller import (
     terminate_process,
     ProcessControllerError,
 )
@@ -20,7 +20,7 @@ class MainWindow(Gtk.ApplicationWindow):
     def __init__(self, application):
         super().__init__(
             application=application,
-            title="Nautilus Busy Inspector",
+            title="BusyScope",
         )
 
         self.set_default_size(1000, 680)
@@ -30,7 +30,7 @@ class MainWindow(Gtk.ApplicationWindow):
 
         header = Gtk.HeaderBar()
         header.set_title_widget(
-            Gtk.Label(label="Nautilus Busy Inspector")
+            Gtk.Label(label="BusyScope")
         )
         self.set_titlebar(header)
 

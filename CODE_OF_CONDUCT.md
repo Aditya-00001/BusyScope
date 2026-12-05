@@ -3,7 +3,7 @@
 
 ## Our commitment
 
-We are committed to making participation in Nautilus Busy Inspector a respectful, welcoming and constructive experience for everyone.
+We are committed to making participation in BusyScope a respectful, welcoming and constructive experience for everyone.
 
 ## Expected behavior
 

@@ -1,0 +1,7 @@
+src/busyscope usr/lib/busyscope
+scripts/busyscope usr/bin
+nautilus_extension/busyscope_extension.py usr/share/nautilus-python/extensions
+debian/busyscope.1 usr/share/man/man1
+data/io.github.busyscope.App.desktop usr/share/applications
+icons/hicolor/scalable/apps/io.github.busyscope.App.svg usr/share/icons/hicolor/scalable/apps
+icons/hicolor/symbolic/apps/io.github.busyscope.App-symbolic.svg usr/share/icons/hicolor/symbolic/apps

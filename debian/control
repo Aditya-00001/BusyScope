@@ -1,4 +1,4 @@
-Source: nautilus-busy-inspector
+Source: busyscope
 Section: utils
 Priority: optional
 Maintainer: Aditya-00001 <adityanjena1@gmail.com>
@@ -7,7 +7,7 @@ Build-Depends:
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
 
-Package: nautilus-busy-inspector
+Package: busyscope
 Architecture: all
 Depends:
  ${misc:Depends},
@@ -18,9 +18,21 @@ Depends:
 Recommends:
  nautilus,
  python3-nautilus
-Description: Identify processes keeping filesystems busy
- Busy Inspector is a GTK4 desktop utility for identifying processes
+Description: Linux process and resource inspector
+ BusyScope is a GTK4 desktop utility for identifying processes
  holding files or mounted filesystems busy.
  .
  It integrates with the Nautilus file manager and supports safe
  process termination using Linux pidfds.
+
+Package: nautilus-busy-inspector
+Section: oldlibs
+Architecture: all
+Depends:
+ ${misc:Depends},
+ busyscope (= ${binary:Version})
+Description: transitional package for BusyScope
+ This is a transitional package replacing Nautilus Busy Inspector
+ with BusyScope, its renamed successor.
+ .
+ It can safely be removed after the upgrade.

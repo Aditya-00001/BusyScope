@@ -1,5 +1,5 @@
 
-# Nautilus Busy Inspector — Roadmap
+# BusyScope — Roadmap
 
 This roadmap describes potential improvements and future directions for the project.
 
@@ -57,4 +57,4 @@ This roadmap describes potential improvements and future directions for the proj
 
 Have an idea? Open a feature request on GitHub:
 
-https://github.com/Aditya-00001/nautilus-busy-inspector/issues
+https://github.com/Aditya-00001/BusyScope/issues

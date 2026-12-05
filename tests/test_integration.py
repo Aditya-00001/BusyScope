@@ -3,12 +3,12 @@ import subprocess
 import sys
 import time
 
-from busy_inspector.scanner import scan_path
+from busyscope.scanner import scan_path
 
 
 def test_real_process_detection(tmp_path):
     test_file = tmp_path / "locked-file.txt"
-    test_file.write_text("Busy Inspector integration test")
+    test_file.write_text("BusyScope integration test")
 
     script = """
 import sys

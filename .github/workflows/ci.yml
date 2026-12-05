@@ -27,6 +27,8 @@ jobs:
 
       - name: Install test dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y psmisc
           python -m pip install --upgrade pip
           python -m pip install pytest
 
@@ -65,11 +67,11 @@ jobs:
       - name: Prepare Debian package artifact
         run: |
           mkdir -p artifacts
-          cp ../nautilus-busy-inspector_*_all.deb artifacts/
+          cp ../busyscope_*_all.deb ../nautilus-busy-inspector_*_all.deb artifacts/
 
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
-          name: nautilus-busy-inspector-deb
+          name: busyscope-deb
           path: artifacts/*.deb
           if-no-files-found: error

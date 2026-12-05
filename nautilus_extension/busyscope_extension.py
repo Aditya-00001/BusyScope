@@ -11,14 +11,14 @@ from gi.repository import GObject, Nautilus
 
 def find_launcher():
     # Installed application.
-    installed_launcher = shutil.which("busy-inspector")
+    installed_launcher = shutil.which("busyscope")
 
     if installed_launcher:
         return installed_launcher
 
     # Development application.
     project_root = Path(__file__).resolve().parents[1]
-    development_launcher = project_root / "scripts" / "busy-inspector"
+    development_launcher = project_root / "scripts" / "busyscope"
 
     if development_launcher.is_file():
         return str(development_launcher)
@@ -26,7 +26,7 @@ def find_launcher():
     return None
 
 
-class BusyInspectorExtension(
+class BusyScopeExtension(
     GObject.GObject,
     Nautilus.MenuProvider,
 ):
@@ -83,8 +83,8 @@ class BusyInspectorExtension(
 
         return [
             self._create_menu_item(
-                name="BusyInspectorExtension::InspectSelectedFile",
-                label="Inspect selected file with Busy Inspector",
+                name="BusyScopeExtension::InspectSelectedFile",
+                label="Inspect selected file with BusyScope",
                 path=path,
             )
         ]
@@ -97,8 +97,8 @@ class BusyInspectorExtension(
 
         return [
             self._create_menu_item(
-                name="BusyInspectorExtension::InspectFilesystem",
-                label="Inspect containing filesystem with Busy Inspector",
+                name="BusyScopeExtension::InspectFilesystem",
+                label="Inspect containing filesystem with BusyScope",
                 path=path,
             )
         ]

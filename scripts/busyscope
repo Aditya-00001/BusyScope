@@ -1,0 +1,12 @@
+#!/bin/sh
+
+if [ -d "/usr/lib/busyscope" ]; then
+    APP_DIR="/usr/lib/busyscope"
+else
+    PROJECT_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+    APP_DIR="$PROJECT_ROOT/src"
+fi
+
+export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+exec /usr/bin/python3 -m busyscope.ui.application "$@"

@@ -5,8 +5,8 @@ import time
 
 import pytest
 
-from busy_inspector.process_info import get_process_info
-from busy_inspector.process_controller import (
+from busyscope.process_info import get_process_info
+from busyscope.process_controller import (
     terminate_process,
     ProcessIdentityChanged,
 )

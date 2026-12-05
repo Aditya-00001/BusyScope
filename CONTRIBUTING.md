@@ -1,5 +1,5 @@
 
-# Contributing to Nautilus Busy Inspector
+# Contributing to BusyScope
 
 Thank you for your interest in contributing!
 
@@ -11,8 +11,8 @@ Bug reports, feature suggestions, documentation improvements and code contributi
 2. Clone your fork:
 
    ```bash
-   git clone https://github.com/Aditya-00001/nautilus-busy-inspector.git
-   cd nautilus-busy-inspector
+   git clone https://github.com/Aditya-00001/BusyScope.git
+   cd BusyScope
    ```
 
 3. Create a development environment:

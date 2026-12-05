@@ -1,39 +1,39 @@
-# Nautilus Busy Inspector
+# BusyScope
 
 <p align="center">
   <strong>Find out what's keeping your files and filesystems busy.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Aditya-00001/nautilus-busy-inspector?label=latest%20release" alt="Latest Release">
+  <a href="https://github.com/Aditya-00001/BusyScope/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Aditya-00001/BusyScope?label=latest%20release" alt="Latest Release">
   </a>
-  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/blob/main/LICENSE">
+  <a href="https://github.com/Aditya-00001/BusyScope/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="GPL-3.0 License">
   </a>
-  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector">
-    <img src="https://img.shields.io/github/stars/Aditya-00001/nautilus-busy-inspector" alt="GitHub Stars">
+  <a href="https://github.com/Aditya-00001/BusyScope">
+    <img src="https://img.shields.io/github/stars/Aditya-00001/BusyScope" alt="GitHub Stars">
   </a>
-  <a href="https://github.com/Aditya-00001/nautilus-busy-inspector/actions/workflows/ci.yml">
-  <img src="https://github.com/Aditya-00001/nautilus-busy-inspector/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <a href="https://github.com/Aditya-00001/BusyScope/actions/workflows/ci.yml">
+  <img src="https://github.com/Aditya-00001/BusyScope/actions/workflows/ci.yml/badge.svg" alt="CI">
 </a>
 </p>
 
-Nautilus Busy Inspector is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.
+BusyScope is a lightweight GTK4 desktop utility for Ubuntu and Linux that identifies processes holding files or mounted filesystems busy.
 
 It integrates with GNOME Files (Nautilus), allowing you to inspect a selected file or its containing filesystem directly from the right-click context menu.
 
 ## Download
 
-**Latest stable release: [v0.1.1](https://github.com/Aditya-00001/nautilus-busy-inspector/releases/tag/v0.1.1)**
+**BusyScope v0.2.0** is the first release planned under the new project name. It is currently under development.
 
-[**Download the Ubuntu Debian package (.deb)**](https://github.com/Aditya-00001/nautilus-busy-inspector/releases/download/v0.1.1/nautilus-busy-inspector_0.1.1-1_all.deb)
+The previous project release, Nautilus Busy Inspector v0.1.1, is available
+as a historical release:
 
-Install:
+[View the v0.1.1 release](https://github.com/Aditya-00001/BusyScope/releases/tag/v0.1.1)
 
-```bash
-sudo apt install ./nautilus-busy-inspector_0.1.1-1_all.deb
-```
+That release used the Debian package name
+`nautilus-busy-inspector`.
 
 ## Features
 
@@ -50,18 +50,18 @@ sudo apt install ./nautilus-busy-inspector_0.1.1-1_all.deb
 
 ### Main application
 
-![Nautilus Busy Inspector main window](docs/screenshots/main-window.png)
+![BusyScope main window](docs/screenshots/main-window.png)
 
 ## Installation
 
 ### Debian package
 
-Download the latest `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/nautilus-busy-inspector/releases).
+Download the latest `.deb` package from the [GitHub Releases page](https://github.com/Aditya-00001/BusyScope/releases).
 
 Install it using:
 
 ```bash
-sudo apt install ./nautilus-busy-inspector_0.1.1-1_all.deb
+sudo apt install ./BusyScope_0.1.1-1_all.deb
 ```
 
 ### Dependencies
@@ -80,13 +80,13 @@ Nautilus and `python3-nautilus` are recommended for file-manager integration.
 ### Launch the application
 
 ```bash
-busy-inspector
+busyscope
 ```
 
 ### Inspect a file
 
 ```bash
-busy-inspector /path/to/file
+busyscope /path/to/file
 ```
 
 The application automatically scans the supplied path.
@@ -95,15 +95,15 @@ The application automatically scans the supplied path.
 
 Right-click a file and select:
 
-**Inspect selected file with Busy Inspector**
+**Inspect selected file with BusyScope**
 
 To inspect the containing filesystem, right-click an empty area in a directory and select:
 
-**Inspect containing filesystem with Busy Inspector**
+**Inspect containing filesystem with BusyScope**
 
 ## Process management and safety
 
-Busy Inspector distinguishes between identifying a process and terminating it.
+BusyScope distinguishes between identifying a process and terminating it.
 
 - Graceful termination requests that a process exit normally.
 - Force termination is available after confirmation when graceful termination is insufficient.
@@ -127,18 +127,18 @@ Busy Inspector distinguishes between identifying a process and terminating it.
 ## Project structure
 
 ```text
-nautilus-busy-inspector/
+BusyScope/
 ├── .github/
 │   └── workflows/
 ├── data/
-│   └── io.github.busyinspector.App.desktop
+│   └── io.github.busyscope.App.desktop
 ├── debian/
-│   ├── busy-inspector.1
+│   ├── busyscope.1
 │   ├── changelog
 │   ├── control
 │   ├── copyright
 │   ├── docs
-│   ├── install
+│   ├── busyscope.install
 │   └── rules
 ├── docs/
 │   └── screenshots/
@@ -148,11 +148,11 @@ nautilus-busy-inspector/
 │       ├── scalable/apps/
 │       └── symbolic/apps/
 ├── nautilus_extension/
-│   └── busy_inspector_extension.py
+│   └── busyscope_extension.py
 ├── scripts/
-│   └── busy-inspector
+│   └── busyscope
 ├── src/
-│   └── busy_inspector/
+│   └── busyscope/
 │       ├── mount_detector.py
 │       ├── process_controller.py
 │       ├── process_info.py
@@ -177,8 +177,8 @@ nautilus-busy-inspector/
 ### Set up a development environment
 
 ```bash
-git clone https://github.com/Aditya-00001/nautilus-busy-inspector.git
-cd nautilus-busy-inspector
+git clone https://github.com/Aditya-00001/BusyScope.git
+cd BusyScope
 
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
@@ -191,13 +191,13 @@ The system-site-packages option allows the virtual environment to access Ubuntu'
 ### Run the application
 
 ```bash
-PYTHONPATH=src python -m busy_inspector.ui.application
+PYTHONPATH=src python -m busyscope.ui.application
 ```
 
 Inspect a file:
 
 ```bash
-PYTHONPATH=src python -m busy_inspector.ui.application /path/to/file
+PYTHONPATH=src python -m busyscope.ui.application /path/to/file
 ```
 
 ### Run tests
@@ -223,13 +223,13 @@ The resulting `.deb` package can be installed with `apt`.
 Remove the application and its packaged Nautilus integration:
 
 ```bash
-sudo apt remove nautilus-busy-inspector
+sudo apt remove busyscope nautilus-busy-inspector
 ```
 
 To remove the package configuration as well:
 
 ```bash
-sudo apt purge nautilus-busy-inspector
+sudo apt purge busyscope nautilus-busy-inspector
 ```
 
 Optionally remove unused dependencies:
@@ -256,7 +256,7 @@ Before contributing, please read:
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Project Roadmap](ROADMAP.md)
 
-You can report bugs or suggest improvements through [GitHub Issues](https://github.com/Aditya-00001/nautilus-busy-inspector/issues).
+You can report bugs or suggest improvements through [GitHub Issues](https://github.com/Aditya-00001/BusyScope/issues).
 
 For code contributions, fork the repository, create a feature branch, run the tests, and submit a pull request.
 
@@ -264,4 +264,4 @@ All contributions are distributed under the project's GPL-3.0-or-later license.
 
 ---
 
-**Nautilus Busy Inspector** — understand what's keeping your files busy.
+**BusyScope** — understand what's keeping your files busy.

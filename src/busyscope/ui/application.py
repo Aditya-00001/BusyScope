@@ -5,13 +5,13 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gio, Gtk
 
-from busy_inspector.ui.main_window import MainWindow
+from busyscope.ui.main_window import MainWindow
 
 
-class BusyInspectorApplication(Gtk.Application):
+class BusyScopeApplication(Gtk.Application):
     def __init__(self):
         super().__init__(
-            application_id="io.github.busyinspector.App",
+            application_id="io.github.busyscope.App",
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
 
@@ -44,7 +44,7 @@ class BusyInspectorApplication(Gtk.Application):
 
 
 def main():
-    application = BusyInspectorApplication()
+    application = BusyScopeApplication()
     return application.run(sys.argv)
 
 

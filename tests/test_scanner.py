@@ -1,5 +1,5 @@
 
-from busy_inspector.scanner import parse_fuser_output
+from busyscope.scanner import parse_fuser_output
 
 
 def test_parse_separate_stdout_and_stderr():

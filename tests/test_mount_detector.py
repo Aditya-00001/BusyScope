@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from busy_inspector.mount_detector import (
+from busyscope.mount_detector import (
     MountInfo,
     parse_mountinfo,
     find_mount_for_path,
