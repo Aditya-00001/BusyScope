@@ -22,10 +22,6 @@ If you discover a potential security vulnerability in BusyScope, report it priva
 3. Select **Report a vulnerability**.
 4. Provide the vulnerability details.
 
-Private vulnerability reporting must be enabled in the repository's GitHub security settings for this option to be available.
-
-If private reporting is unavailable, contact the project maintainer through the contact information available on the GitHub repository.
-
 When reporting a vulnerability, please include:
 
 - A description of the vulnerability.
@@ -60,8 +56,6 @@ In particular:
 - The application should avoid signaling an unrelated process when a PID is reused.
 - Force termination should remain an explicit user action.
 - Errors involving inaccessible files, processes and mountpoints should be handled safely.
-
-Contributions affecting process detection, process signaling, filesystem inspection or privilege boundaries should receive particular security scrutiny.
 
 ## Responsible Disclosure
 
