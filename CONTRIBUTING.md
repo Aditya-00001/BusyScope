@@ -35,7 +35,7 @@ Bug reports, feature suggestions, documentation improvements and code contributi
 3. Run the test suite:
 
    ```bash
-   PYTHONPATH=src pytest -v
+   python -m pytest -v
    ```
 
 4. Compile-check the Python source:

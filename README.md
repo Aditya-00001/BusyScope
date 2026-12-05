@@ -252,6 +252,8 @@ nautilus -q
 nautilus
 ```
 
+For detailed diagnostics, package verification, and extension-loading guidance, see the [Nautilus Integration Troubleshooting Guide](docs/nautilus-troubleshooting.md).
+
 ### Running Nautilus from a Python virtual environment
 
 When launching Nautilus from a terminal with an active Python virtual environment, the virtual environment's `bin` directory can interfere with Nautilus's embedded Python initialization.
