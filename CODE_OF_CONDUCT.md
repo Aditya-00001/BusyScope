@@ -1,16 +1,18 @@
-
 # Code of Conduct
 
 ## Our commitment
 
-We are committed to making participation in BusyScope a respectful, welcoming and constructive experience for everyone.
+The BusyScope project is committed to providing a welcoming, respectful and constructive environment for everyone, regardless of experience, background or identity.
+
+We want participation in the project to be a positive experience for contributors and users.
 
 ## Expected behavior
 
 - Be respectful and considerate.
 - Welcome constructive feedback and different perspectives.
-- Communicate professionally.
+- Communicate professionally and in good faith.
 - Focus on technical issues rather than personal criticism.
+- Accept responsibility for mistakes and learn from them.
 - Help maintain a safe and inclusive community.
 
 ## Unacceptable behavior
@@ -18,18 +20,23 @@ We are committed to making participation in BusyScope a respectful, welcoming an
 - Harassment, discrimination or personal attacks.
 - Trolling, intimidation or deliberate disruption.
 - Publishing private information without permission.
-- Abusive or threatening communication.
-
-## Reporting
-
-Report unacceptable behavior to the project maintainer through the contact information on the GitHub repository.
-
-Reports will be reviewed and handled as fairly and confidentially as possible.
+- Abusive, threatening or hostile communication.
+- Any conduct that creates an intimidating or unwelcoming environment.
 
 ## Scope
 
-This code of conduct applies to project discussions, issues, pull requests and other community spaces associated with the project.
+This code of conduct applies to project discussions, issues, pull requests and other community spaces associated with BusyScope.
+
+## Reporting
+
+To report unacceptable behavior, contact the project maintainer through the contact information listed on the GitHub repository.
+
+Please include relevant context or links where possible. Reports will be reviewed as fairly and confidentially as reasonably possible.
 
 ## Enforcement
 
-Project maintainers may remove content, close discussions or restrict participation when necessary to uphold these standards.
+Project maintainers are responsible for clarifying and enforcing these standards.
+
+Depending on the circumstances, maintainers may remove content, close discussions, reject contributions or restrict participation.
+
+Enforcement decisions will be made with the goal of maintaining a respectful and constructive community.

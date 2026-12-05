@@ -1,9 +1,14 @@
-
 # Contributing to BusyScope
 
-Thank you for your interest in contributing!
+Thank you for your interest in contributing to BusyScope!
 
 Bug reports, feature suggestions, documentation improvements and code contributions are welcome.
+
+## Before contributing
+
+- Check existing issues and pull requests to avoid duplicate work.
+- For substantial changes, open a feature request or discussion first.
+- Keep changes focused and explain the reasoning behind them.
 
 ## Getting started
 
@@ -15,7 +20,15 @@ Bug reports, feature suggestions, documentation improvements and code contributi
    cd BusyScope
    ```
 
-3. Create a development environment:
+3. Install the system dependencies required for development:
+
+   ```bash
+   sudo apt update
+   sudo apt install python3 python3-venv python3-gi \
+       gir1.2-gtk-4.0 python3-nautilus psmisc
+   ```
+
+4. Create and activate a virtual environment:
 
    ```bash
    python3 -m venv --system-site-packages .venv
@@ -31,6 +44,12 @@ Bug reports, feature suggestions, documentation improvements and code contributi
    git checkout -b feature/your-feature
    ```
 
+   For bug fixes, you can use:
+
+   ```bash
+   git checkout -b fix/your-fix
+   ```
+
 2. Make your changes.
 3. Run the test suite:
 
@@ -38,20 +57,21 @@ Bug reports, feature suggestions, documentation improvements and code contributi
    python -m pytest -v
    ```
 
-4. Compile-check the Python source:
+4. Compile-check Python source:
 
    ```bash
    python -m compileall -q src nautilus_extension
    ```
 
-5. Check your changes:
+5. Check for whitespace errors:
 
    ```bash
    git diff --check
    ```
 
-6. Commit your changes and push your branch.
-7. Open a pull request against `main`.
+6. Test the GTK4 application or Nautilus integration manually when relevant.
+7. Commit your changes and push your branch.
+8. Open a pull request against `main`.
 
 ## Commit messages
 
@@ -70,25 +90,28 @@ Examples:
 Use the GitHub bug report template.
 
 Include:
-- Ubuntu/Linux version
-- Python version
+- BusyScope version and installation method
+- Linux distribution and version
+- Python version, if known
 - Nautilus version, if relevant
 - Steps to reproduce
 - Expected and actual behavior
-- Relevant error messages
+- Relevant error messages or logs
 
-Do not include passwords, private data or sensitive process information.
+Remove passwords, private paths, and sensitive process information before sharing logs.
 
 ## Proposing features
 
-Open a feature request or discussion before implementing substantial changes.
+Use the GitHub feature request template. Discuss substantial changes before beginning implementation.
 
-## Code quality
+## Code quality and safety
 
-- Keep changes focused and maintainable.
-- Add tests for new functionality where practical.
+- Keep changes focused, readable and maintainable.
+- Add or update tests for new functionality where practical.
 - Preserve existing process-safety protections.
-- Avoid terminating processes without explicit user confirmation.
+- Never terminate a process without explicit user confirmation.
+- Preserve PID identity checks and pidfd-based protections.
+- Handle inaccessible files, processes and mountpoints safely.
 - Document significant behavior changes.
 
 ## License
